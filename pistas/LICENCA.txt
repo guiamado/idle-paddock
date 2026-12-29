@@ -1,0 +1,8 @@
+Eixos de pista do jogo Idle Paddock Career.
+
+Contorno: © colaboradores do OpenStreetMap, https://www.openstreetmap.org/copyright
+Altura: SRTM, NASA, domínio público.
+Estes arquivos derivam do OpenStreetMap e são publicados sob a Open Database License (ODbL) 1.0:
+https://opendatacommons.org/licenses/odbl/1-0/
+
+pista_br_01.csv: Interlagos. Extraído em 2026-12-28. Largura fixa, ainda aproximada.
