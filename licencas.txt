@@ -1,3 +1,7 @@
+Letra Paddock Sans: derivada de Mona Sans, © GitHub, sob a SIL Open Font License 1.1.
+Contorno, largura e barreiras das pistas: © colaboradores do OpenStreetMap, sob a Open Database License 1.0 (https://opendatacommons.org/licenses/odbl/1-0/). Os dados processados estão na pasta pistas/ de https://github.com/guiamado/idle-paddock.
+Altura das pistas: produzida com Copernicus WorldDEM-30 © DLR e.V. 2010-2014 e © Airbus Defence and Space GmbH 2014-2018, fornecido no programa COPERNICUS pela União Europeia e pela ESA; todos os direitos reservados.
+
 Este jogo usa o Godot Engine, disponível sob a licença abaixo.
 
 Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md).
