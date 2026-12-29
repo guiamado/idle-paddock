@@ -6,10 +6,11 @@
 		<meta name="mobile-web-app-capable" content="yes">
 		<meta name="apple-mobile-web-app-capable" content="yes">
 		<meta name="apple-mobile-web-app-title" content="Idle Paddock">
-		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+		<!-- Sem apple-mobile-web-app-status-bar-style: "black-translucent" deixa uma faixa morta embaixo no iPhone (bugs.webkit.org 313800 e 317153). A barra de status usa a cor da página. -->
 		<meta name="theme-color" content="#0c1220">
 		<style>
-html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:fixed;inset:0;background:#0c1220}
+html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:fixed;inset:0}
+html,html body{background:#0c1220}
 canvas{touch-action:none}
 #status-progress{visibility:hidden}
 #capa,#gire{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.25rem;padding:2rem;text-align:center;background:radial-gradient(circle at 50% 44%,#24345c,#0c1220 62%);color:#b4c0d6;font:500 1.0625rem/1.4 system-ui,sans-serif;transition:opacity .4s}
@@ -20,13 +21,13 @@ canvas{touch-action:none}
 @media (prefers-reduced-motion:reduce){#capa{transition:none}}
 		</style>
 		<script>
-window.VERSAO = '4f19f6';
+window.VERSAO = '30820e';
 // Dados do aparelho para o jogo (game/core/pagina.gd).
 window.pagina = () => {
 	let s = document.getElementById('margens');
 	if (!s) { s = document.createElement('div'); s.id = 'margens'; s.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)'; document.body.append(s); }
 	const e = getComputedStyle(s), n = (v) => parseFloat(v) || 0;
-	return { largura: innerWidth, altura: innerHeight, densidade: devicePixelRatio || 1, margens: [n(e.paddingTop), n(e.paddingRight), n(e.paddingBottom), n(e.paddingLeft)],
+	return { largura: innerWidth, altura: innerHeight, alturaTotal: Math.max(screen.height, innerHeight), densidade: devicePixelRatio || 1, margens: [n(e.paddingTop), n(e.paddingRight), n(e.paddingBottom), n(e.paddingLeft)],
 		instalado: navigator.standalone === true || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches, versao: window.VERSAO };
 };
 addEventListener('visibilitychange', () => { if (document.hidden && window.aoEsconder) window.aoEsconder(); });
@@ -156,7 +157,7 @@ body {
 
 		<script src="motor-9224abaf77.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"motor-9224abaf77","mainPack":"jogo-4f19f6aeb6.pck","experimentalVK":false,"fileSizes":{"jogo-4f19f6aeb6.pck":59544,"motor-9224abaf77.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"motor-9224abaf77","mainPack":"jogo-30820e2a46.pck","experimentalVK":false,"fileSizes":{"jogo-30820e2a46.pck":59608,"motor-9224abaf77.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
