@@ -1,6 +1,6 @@
-Eixos de pista do jogo Idle Paddock Career.
+Eixos de pista e construções em volta do jogo Idle Paddock Career.
 
-Contorno, largura e barreiras: © colaboradores do OpenStreetMap, https://www.openstreetmap.org/copyright
+Contorno, largura, barreiras, construções e lagos: © colaboradores do OpenStreetMap, https://www.openstreetmap.org/copyright
 Estes arquivos derivam do OpenStreetMap e são publicados sob a Open Database License (ODbL) 1.0:
 https://opendatacommons.org/licenses/odbl/1-0/
 
@@ -12,3 +12,6 @@ Altura nos EUA: 3D Elevation Program (3DEP), U.S. Geological Survey, domínio p�
 pista_br_01.csv: Interlagos. Mapa extraído em 2026-12-29.
 Colunas: leste e norte em metros a partir de um ponto de referência, altura acima do mar, largura do asfalto e
 distância da barreira a partir do eixo, à esquerda e à direita. Altura e barreiras são aproximadas.
+
+pista_br_01_cenario.csv: prédios, arquibancadas, tanques, torres, passarela e lagos em volta de Interlagos, simplificados
+do mapa extraído em 2026-12-30. Mesmo ponto de referência. A altura dos prédios é estimada quando o mapa não informa.
