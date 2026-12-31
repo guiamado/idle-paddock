@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1798748728|3327167';
+const CACHE_VERSION = '1798751950|3268601';
 /** @type {string} */
 const CACHE_PREFIX = new URL('./', self.location).pathname + '|';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
@@ -17,16 +17,16 @@ const ENSURE_CROSSORIGIN_ISOLATION_HEADERS = false;
 const CACHED_FILES = ["index.html","motor-9224abaf77.js","index.offline.html","index.icon.png","index.apple-touch-icon.png","motor-9224abaf77.audio.worklet.js","motor-9224abaf77.audio.position.worklet.js"];
 // Files that we might not want the user to preload, and will only be cached on first load.
 /** @type {string[]} */
-const CACHEABLE_FILES = ["motor-9224abaf77.wasm","jogo-dc3eb92342.pck"];
+const CACHEABLE_FILES = ["motor-9224abaf77.wasm","jogo-23a657aea3.pck","pacote-carro_base_2-edb18a9a19.pck","pacote-carro_monoposto_1-1b3f59399e.pck","pacote-pista_us_01-7f51589910.pck"];
 const FULL_CACHE = CACHED_FILES.concat(CACHEABLE_FILES);
 
 self.addEventListener('install', (event) => {
 	event.waitUntil((async () => {
 		const cache = await caches.open(CACHE_NAME), atualiza = (await caches.keys()).some((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE_NAME);
 		await Promise.all(FULL_CACHE.map(async (nome) => {
-			const fixo = /^(motor|jogo)-/.test(nome), guardado = fixo && await caches.match(nome); // nome com hash nunca muda de conteúdo
+			const fixo = /^(motor|jogo|pacote)-/.test(nome), guardado = fixo && await caches.match(nome); // nome com hash nunca muda de conteúdo
 			if (guardado) return cache.put(nome, guardado);
-			if (CACHEABLE_FILES.includes(nome) && !atualiza) return undefined;
+			if (CACHEABLE_FILES.includes(nome) && !atualiza || nome.startsWith('pacote-')) return undefined;
 			const r = await fetch(new Request(nome, fixo ? {} : { cache: 'no-cache' }));
 			if (!r.ok) throw new Error(nome + ': ' + r.status);
 			return cache.put(nome, r);

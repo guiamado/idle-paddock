@@ -34,14 +34,25 @@ canvas{touch-action:none}
 #caixa button.forte{background:linear-gradient(178deg,#ffe990,#ffd233 38%,#fbb615);color:#1d1403;font-weight:700}
 		</style>
 		<script>
-window.VERSAO = 'dc3eb9';
+window.VERSAO = '23a657';
+// As pistas e os carros que baixam à parte (game/core/pacotes.gd): { id: [arquivo, bytes] }.
+window.PACOTES = {"carro_base_2":["pacote-carro_base_2-edb18a9a19.pck",1170860],"carro_monoposto_1":["pacote-carro_monoposto_1-1b3f59399e.pck",1398452],"pista_us_01":["pacote-pista_us_01-7f51589910.pck",1571236]};
+window.pacote = (id) => { const p = PACOTES[id]; return p ? { url: new URL(p[0], new URL('./', location.href)).href, bytes: p[1] } : {}; };
+// Guarda os pacotes em segundo plano, um por vez, para o jogo abrir qualquer pista sem internet. Quem entrega ao jogo depois é a cópia guardada pelo navegador.
+window.guardaPacotes = async (ids) => {
+	guardaPacotes.quais = ids; if (guardaPacotes.vez) return; guardaPacotes.vez = true;
+	for (let i = 0; i < 60 && navigator.serviceWorker && !navigator.serviceWorker.controller; i++) await new Promise((ok) => setTimeout(ok, 500));
+	for (const id of ids) try { const p = PACOTES[id]; if (p && !(self.caches && await caches.match(p[0]))) await (await fetch(p[0])).arrayBuffer(); } catch { setTimeout(() => guardaPacotes(ids), 30000); break; } // sem internet: tenta de novo daqui a pouco, ou quando ela voltar
+	guardaPacotes.vez = false;
+};
+addEventListener('online', () => guardaPacotes.quais && guardaPacotes(guardaPacotes.quais));
 // Dados do aparelho para o jogo (game/core/pagina.gd).
 window.pagina = () => {
 	let s = document.getElementById('margens');
 	if (!s) { s = document.createElement('div'); s.id = 'margens'; s.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)'; document.body.append(s); }
 	const e = getComputedStyle(s), n = (v) => parseFloat(v) || 0;
 	return { largura: innerWidth, altura: innerHeight, alturaTotal: Math.max(screen.height, innerHeight), densidade: devicePixelRatio || 1, margens: [n(e.paddingTop), n(e.paddingRight), n(e.paddingBottom), n(e.paddingLeft)],
-		teste: new URLSearchParams(location.search).has('teste'), instalado: navigator.standalone === true || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches, versao: window.VERSAO, menosMovimento: matchMedia('(prefers-reduced-motion: reduce)').matches };
+		teste: new URLSearchParams(location.search).has('teste'), trocas: new URLSearchParams(location.search).get('teste') === 'trocas', instalado: navigator.standalone === true || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches, versao: window.VERSAO, menosMovimento: matchMedia('(prefers-reduced-motion: reduce)').matches };
 };
 addEventListener('visibilitychange', () => { if (document.hidden && window.aoEsconder) window.aoEsconder(); });
 addEventListener('pagehide', () => window.aoEsconder && window.aoEsconder()); // ao fechar a aba, alguns navegadores só avisam aqui
@@ -194,7 +205,7 @@ body {
 
 		<script src="motor-9224abaf77.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"motor-9224abaf77","mainPack":"jogo-dc3eb92342.pck","experimentalVK":false,"fileSizes":{"jogo-dc3eb92342.pck":10092704,"motor-9224abaf77.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"motor-9224abaf77","mainPack":"jogo-23a657aea3.pck","experimentalVK":false,"fileSizes":{"jogo-23a657aea3.pck":7019532,"motor-9224abaf77.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
