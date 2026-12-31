@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1798751950|3268601';
+const CACHE_VERSION = '1798756655|3522684';
 /** @type {string} */
 const CACHE_PREFIX = new URL('./', self.location).pathname + '|';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
@@ -17,7 +17,7 @@ const ENSURE_CROSSORIGIN_ISOLATION_HEADERS = false;
 const CACHED_FILES = ["index.html","motor-9224abaf77.js","index.offline.html","index.icon.png","index.apple-touch-icon.png","motor-9224abaf77.audio.worklet.js","motor-9224abaf77.audio.position.worklet.js"];
 // Files that we might not want the user to preload, and will only be cached on first load.
 /** @type {string[]} */
-const CACHEABLE_FILES = ["motor-9224abaf77.wasm","jogo-23a657aea3.pck","pacote-carro_base_2-edb18a9a19.pck","pacote-carro_monoposto_1-1b3f59399e.pck","pacote-pista_us_01-7f51589910.pck"];
+const CACHEABLE_FILES = ["motor-9224abaf77.wasm","jogo-254e41fb51.pck","pacote-carro_base_2-edb18a9a19.pck","pacote-carro_monoposto_1-1b3f59399e.pck","pacote-pista_br_01-6fd57c2c85.pck","pacote-pista_br_03-46a99a89bf.pck","pacote-pista_us_01-cf68bad17f.pck"];
 const FULL_CACHE = CACHED_FILES.concat(CACHEABLE_FILES);
 
 self.addEventListener('install', (event) => {

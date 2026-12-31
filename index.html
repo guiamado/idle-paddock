@@ -34,9 +34,9 @@ canvas{touch-action:none}
 #caixa button.forte{background:linear-gradient(178deg,#ffe990,#ffd233 38%,#fbb615);color:#1d1403;font-weight:700}
 		</style>
 		<script>
-window.VERSAO = '23a657';
+window.VERSAO = '254e41';
 // As pistas e os carros que baixam à parte (game/core/pacotes.gd): { id: [arquivo, bytes] }.
-window.PACOTES = {"carro_base_2":["pacote-carro_base_2-edb18a9a19.pck",1170860],"carro_monoposto_1":["pacote-carro_monoposto_1-1b3f59399e.pck",1398452],"pista_us_01":["pacote-pista_us_01-7f51589910.pck",1571236]};
+window.PACOTES = {"carro_base_2":["pacote-carro_base_2-edb18a9a19.pck",1170860],"carro_monoposto_1":["pacote-carro_monoposto_1-1b3f59399e.pck",1398452],"pista_br_01":["pacote-pista_br_01-6fd57c2c85.pck",2404724],"pista_br_03":["pacote-pista_br_03-46a99a89bf.pck",1478948],"pista_us_01":["pacote-pista_us_01-cf68bad17f.pck",1571012]};
 window.pacote = (id) => { const p = PACOTES[id]; return p ? { url: new URL(p[0], new URL('./', location.href)).href, bytes: p[1] } : {}; };
 // Guarda os pacotes em segundo plano, um por vez, para o jogo abrir qualquer pista sem internet. Quem entrega ao jogo depois é a cópia guardada pelo navegador.
 window.guardaPacotes = async (ids) => {
@@ -205,7 +205,7 @@ body {
 
 		<script src="motor-9224abaf77.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"motor-9224abaf77","mainPack":"jogo-23a657aea3.pck","experimentalVK":false,"fileSizes":{"jogo-23a657aea3.pck":7019532,"motor-9224abaf77.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"motor-9224abaf77","mainPack":"jogo-254e41fb51.pck","experimentalVK":false,"fileSizes":{"jogo-254e41fb51.pck":5877704,"motor-9224abaf77.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
