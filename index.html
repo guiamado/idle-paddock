@@ -19,18 +19,55 @@ canvas{touch-action:none}
 #gire{z-index:10;display:none}
 @media (orientation:landscape) and (max-height:500px){#gire{display:flex}}
 @media (prefers-reduced-motion:reduce){#capa{transition:none}}
+/* em, na mesma escala das telas do jogo: 17 unidades de uma tela de 440 por 760 */
+#caixa{position:fixed;inset:0;z-index:8;box-sizing:border-box;padding:calc(env(safe-area-inset-top) + 9vh) .75em 1em;background:rgba(5,8,16,.78);color:#f1f4fa;font:480 calc(min(100vw / 440, 100vh / 760) * 17)/1.35 Paddock,system-ui,sans-serif}
+#caixa form{box-sizing:border-box;max-width:27em;margin:0 auto;padding:1.2em;border-radius:1.4em;border:1px solid rgba(200,216,255,.28);background:linear-gradient(165deg,#28345a,#161e34 55%,#1b2542);box-shadow:0 1.5em 3em -1em #02050c}
+#caixa h2{margin:0 0 .6em;font-size:1.4em;line-height:1.15;font-weight:700;font-stretch:114%}
+#caixa p{margin:-.35em 0 .95em;color:#b4c0d6}
+#caixa textarea,#caixa input{display:block;box-sizing:border-box;width:100%;padding:.75em .85em;border:1px solid rgba(180,200,245,.35);border-radius:.9em;background:#0b1120;color:#f1f4fa;font:inherit;font-size:max(16px,1em);resize:none;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+#caixa textarea{height:7.4em;font:.92em/1.4 ui-monospace,Consolas,monospace;font-size:max(16px,.92em);word-break:break-all}
+#caixa :focus-visible{outline:2px solid #ffcd85;outline-offset:2px}
+#caixa output{display:block;min-height:1.4em;margin:.55em 0 .5em;color:#ffb0a8;font-size:.92em}
+#caixa output.bom{color:#8af0b8}
+#caixa div{display:flex;gap:.55em}
+#caixa button{flex:1;min-height:2.95em;padding:0 .7em;border:0;border-radius:99em;background:linear-gradient(170deg,#4f6190,#33426a);color:#fff;font:640 1em Paddock,system-ui,sans-serif}
+#caixa button.forte{background:linear-gradient(178deg,#ffe990,#ffd233 38%,#fbb615);color:#1d1403;font-weight:700}
 		</style>
 		<script>
-window.VERSAO = '3a690e';
+window.VERSAO = '11fc4a';
 // Dados do aparelho para o jogo (game/core/pagina.gd).
 window.pagina = () => {
 	let s = document.getElementById('margens');
 	if (!s) { s = document.createElement('div'); s.id = 'margens'; s.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)'; document.body.append(s); }
 	const e = getComputedStyle(s), n = (v) => parseFloat(v) || 0;
 	return { largura: innerWidth, altura: innerHeight, alturaTotal: Math.max(screen.height, innerHeight), densidade: devicePixelRatio || 1, margens: [n(e.paddingTop), n(e.paddingRight), n(e.paddingBottom), n(e.paddingLeft)],
-		instalado: navigator.standalone === true || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches, versao: window.VERSAO, menosMovimento: matchMedia('(prefers-reduced-motion: reduce)').matches };
+		teste: new URLSearchParams(location.search).has('teste'), instalado: navigator.standalone === true || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches, versao: window.VERSAO, menosMovimento: matchMedia('(prefers-reduced-motion: reduce)').matches };
 };
 addEventListener('visibilitychange', () => { if (document.hidden && window.aoEsconder) window.aoEsconder(); });
+addEventListener('pagehide', () => window.aoEsconder && window.aoEsconder()); // ao fechar a aba, alguns navegadores só avisam aqui
+// Caixa da própria página (game/ui/caixa.gd): é o único jeito de o teclado, o copiar e o colar do celular funcionarem dentro do jogo.
+// q: { titulo, texto, valor, linha: uma linha só, max, le: só para copiar, sim, nao, copiar, copiado, enviar }
+window.caixa = {
+	letra(b64) { const f = new FontFace('Paddock', Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)), { weight: '200 900', stretch: '75% 125%' }); document.fonts.add(f); f.load().catch(() => {}); }, // a letra do jogo, que está dentro dele
+	abre(q) {
+		this.fecha(); const f = document.createElement('div'), form = document.createElement('form'), por = (tag, texto) => { const e = document.createElement(tag); if (texto) e.textContent = texto; form.append(e); return e; };
+		f.id = 'caixa'; f.setAttribute('role', 'dialog'); f.setAttribute('aria-modal', 'true'); f.setAttribute('aria-label', q.titulo);
+		for (const t of ['touchstart', 'touchmove', 'touchend', 'mousedown', 'mouseup', 'mousemove', 'wheel', 'keydown', 'keyup', 'keypress', 'paste']) f.addEventListener(t, (e) => e.stopPropagation());
+		por('h2', q.titulo); if (q.texto) por('p', q.texto);
+		const a = por(q.linha ? 'input' : 'textarea'); a.value = q.valor || ''; a.readOnly = !!q.le; a.spellcheck = false; a.autocomplete = 'off'; a.setAttribute('aria-label', q.titulo); if (!q.linha) a.autocapitalize = 'off'; if (q.max) a.maxLength = q.max;
+		this.saida = por('output'); const linha = por('div'), botao = (texto, forte, faz) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = texto; if (forte) b.className = 'forte'; b.onclick = faz; linha.append(b); return b; };
+		const responde = () => window.caixaRecebeu && window.caixaRecebeu(a.value);
+		botao(q.nao, false, () => this.fecha());
+		if (q.le) {
+			if (navigator.share) botao(q.enviar, false, () => navigator.share({ text: q.valor }).catch(() => {}));
+			botao(q.copiar, true, async () => { let foi = true; try { await navigator.clipboard.writeText(q.valor); } catch { a.focus(); a.select(); foi = document.execCommand('copy'); } if (foi) this.diz(q.copiado, true); });
+		} else botao(q.sim, true, responde);
+		form.onsubmit = (e) => { e.preventDefault(); if (!q.le) responde(); };
+		f.append(form); document.body.append(f); if (!q.le) { a.focus(); if (q.linha) a.select(); }
+	},
+	diz(texto, bom) { if (this.saida) { this.saida.className = bom ? 'bom' : ''; this.saida.textContent = texto; } },
+	fecha() { const f = document.getElementById('caixa'); if (f) { document.activeElement?.blur?.(); f.remove(); scrollTo(0, 0); document.querySelector('canvas')?.focus(); } this.saida = null; },
+};
 addEventListener('DOMContentLoaded', () => {
 	const capa = document.createElement('div'); capa.id = 'capa'; capa.setAttribute('role', 'status');
 	capa.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" stroke="#33426a"/><circle cx="50" cy="50" r="44" stroke="#ffb02e" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/></svg><b></b><span>Carregando</span>';
@@ -45,7 +82,7 @@ addEventListener('DOMContentLoaded', () => {
 		arco.setAttribute('stroke-dasharray', p + ' 100');
 		texto.textContent = p < 100 ? 'Carregando ' + p + '%' : 'Preparando';
 	}, 150);
-	window.jogoPronto = () => { window.PRONTO_EM = performance.now(); fim(); navigator.serviceWorker?.getRegistration().then((r) => r?.update()).catch(() => {}); };
+	window.jogoPronto = () => { window.PRONTO_EM = performance.now(); fim(); navigator.storage?.persist?.().catch(() => {}); /* pede para o navegador não apagar a carreira */ navigator.serviceWorker?.getRegistration().then((r) => r?.update()).catch(() => {}); };
 });
 		</script>
 		<title>Idle Paddock Career</title>
@@ -157,7 +194,7 @@ body {
 
 		<script src="motor-9224abaf77.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"motor-9224abaf77","mainPack":"jogo-3a690ecc16.pck","experimentalVK":false,"fileSizes":{"jogo-3a690ecc16.pck":6735796,"motor-9224abaf77.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"motor-9224abaf77","mainPack":"jogo-11fc4ae07c.pck","experimentalVK":false,"fileSizes":{"jogo-11fc4ae07c.pck":6874576,"motor-9224abaf77.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
